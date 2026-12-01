@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 
 public enum CihazTuru
 {
@@ -180,4 +180,4 @@ class program
         }
 
     }
-}
+} 
