@@ -6,6 +6,7 @@ public interface IAyarlanabilir
     void Ayarla(int deger);
 }
 
+
 public abstract class Cihaz
 {
     public int Kimlik { get; set; }
@@ -16,7 +17,7 @@ public abstract class Cihaz
     {
         Kimlik = kimlik;
         Ad = ad;
-        AcikMi = false;
+        AcikMi = false; 
     }
 
     public void Ac()
@@ -36,35 +37,34 @@ public abstract class Cihaz
     }
 }
 
+
 public class Lamba : Cihaz, IAyarlanabilir
 {
     private int parlaklik;
 
+   
     public int Parlaklik
     {
         get { return parlaklik; }
-        private set
-        {
-            if (value >= 1 && value <= 100)
-            {
-                parlaklik = value;
-                Console.WriteLine($"{Ad} parlaklığı %{parlaklik} olarak ayarlandı.");
-            }
-            else
-            {
-                Console.WriteLine("Hata: Parlaklık 1 ile 100 arasında olmalıdır! Mevcut değer değiştirilmedi.");
-            }
-        }
     }
 
     public Lamba(int kimlik, string ad) : base(kimlik, ad)
     {
-        parlaklik = 50;
+        parlaklik = 50; 
     }
 
+   
     public void Ayarla(int deger)
     {
-        Parlaklik = deger;
+        if (deger >= 1 && deger <= 100)
+        {
+            parlaklik = deger;
+            Console.WriteLine($"{Ad} parlaklığı %{parlaklik} olarak ayarlandı.");
+        }
+        else
+        {
+            Console.WriteLine("Hata: Parlaklık 1 ile 100 arasında olmalıdır! Mevcut değer değiştirilmedi.");
+        }
     }
 
     public override void BilgileriGoster()
@@ -74,6 +74,7 @@ public class Lamba : Cihaz, IAyarlanabilir
     }
 }
 
+
 public class Klima : Cihaz, IAyarlanabilir
 {
     private int hedefSicaklik;
@@ -81,28 +82,25 @@ public class Klima : Cihaz, IAyarlanabilir
     public int HedefSicaklik
     {
         get { return hedefSicaklik; }
-        private set
-        {
-            if (value >= 16 && value <= 30)
-            {
-                hedefSicaklik = value;
-                Console.WriteLine($"{Ad} hedef sıcaklığı {hedefSicaklik} °C olarak ayarlandı.");
-            }
-            else
-            {
-                Console.WriteLine("Hata: Sıcaklık 16 ile 30 °C arasında olmalıdır! Mevcut değer değiştirilmedi.");
-            }
-        }
     }
 
     public Klima(int kimlik, string ad) : base(kimlik, ad)
     {
-        hedefSicaklik = 24;
+        hedefSicaklik = 24; 
     }
 
+   
     public void Ayarla(int deger)
     {
-        HedefSicaklik = deger;
+        if (deger >= 16 && deger <= 30)
+        {
+            hedefSicaklik = deger;
+            Console.WriteLine($"{Ad} hedef sıcaklığı {hedefSicaklik} °C olarak ayarlandı.");
+        }
+        else
+        {
+            Console.WriteLine("Hata: Sıcaklık 16 ile 30 °C arasında olmalıdır! Mevcut değer değiştirilmedi.");
+        }
     }
 
     public override void BilgileriGoster()
@@ -111,6 +109,7 @@ public class Klima : Cihaz, IAyarlanabilir
         Console.WriteLine($" | Tür: Klima | Hedef Sıcaklık: {HedefSicaklik} °C");
     }
 }
+
 
 public class GuvenlikSistemi : Cihaz
 {
@@ -143,7 +142,7 @@ class Program
             Console.WriteLine("2. Yeni Cihaz Ekle");
             Console.WriteLine("3. Cihaz Aç");
             Console.WriteLine("4. Cihaz Kapat");
-            Console.WriteLine("5. Cihaz Ayarla");
+            Console.WriteLine("5. Cihaz Ayarla"); 
             Console.WriteLine("0. Çıkış");
             Console.Write("Seçiminiz: ");
             string secim = Console.ReadLine();
@@ -154,6 +153,7 @@ class Program
             {
                 case "1":
                     Console.WriteLine("\n--- Kayıtlı Cihazlar ---");
+                    
                     foreach (Cihaz cihaz in cihazlar)
                     {
                         cihaz.BilgileriGoster();
@@ -250,6 +250,7 @@ class Program
                     break;
 
                 case "5":
+                    
                     Console.Write("Ayarlanacak Cihazın Kimliği (ID): ");
                     if (!int.TryParse(Console.ReadLine(), out int ayarId))
                     {
